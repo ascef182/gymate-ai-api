@@ -46,8 +46,8 @@ export const buildApp = async () => {
   await app.register(fastifySwagger, {
     openapi: {
       info: {
-        title: "Bootcamp Treinos API",
-        description: "API para o bootcamp de treinos do FSC",
+        title: "GymMate AI API",
+        description: "Workout plans, sessions, stats and an AI personal trainer",
         version: "1.0.0",
       },
       servers: [
@@ -70,8 +70,8 @@ export const buildApp = async () => {
     configuration: {
       sources: [
         {
-          title: "Bootcamp Treinos API",
-          slug: "bootcamp-treinos-api",
+          title: "GymMate AI API",
+          slug: "gymate-ai-api",
           url: "/swagger.json",
         },
         {

@@ -21,9 +21,8 @@ export const auth = betterAuth({
   plugins: [openAPI()],
   advanced: {
     crossSubDomainCookies: {
-      enabled: true,
-      domain:
-        env.NODE_ENV === "production" ? ".caza-tech.com" : undefined,
+      enabled: Boolean(env.COOKIE_DOMAIN),
+      domain: env.COOKIE_DOMAIN || undefined,
     },
   },
 });

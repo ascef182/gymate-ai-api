@@ -12,5 +12,6 @@ process.env.GOOGLE_CLIENT_SECRET =
   process.env.GOOGLE_CLIENT_SECRET ?? "test-client-secret";
 process.env.GOOGLE_GENERATIVE_AI_API_KEY =
   process.env.GOOGLE_GENERATIVE_AI_API_KEY ?? "test-key";
+process.env.OPENAI_API_KEY = process.env.OPENAI_API_KEY ?? "test-key";
 process.env.WEB_APP_BASE_URL =
   process.env.WEB_APP_BASE_URL ?? "http://localhost:3000";
