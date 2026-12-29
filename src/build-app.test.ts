@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildApp } from "./app.js";
+import { buildApp } from "./build-app.js";
 
 describe("smoke", () => {
   it("GET / responds 200 with the Hello World payload", async () => {
