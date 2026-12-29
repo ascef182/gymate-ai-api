@@ -1,6 +1,5 @@
 import fastifyCors from "@fastify/cors";
 import fastifySwagger from "@fastify/swagger";
-import fastifyApiReference from "@scalar/fastify-api-reference";
 import Fastify, { FastifyInstance } from "fastify";
 import {
   jsonSchemaTransform,
@@ -31,6 +30,27 @@ const envToLogger = {
   production: true,
   test: false,
 };
+
+const docsHtml = `<!doctype html>
+<html>
+  <head>
+    <title>GymMate AI API</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+    <script>
+      Scalar.createApiReference("#app", {
+        sources: [
+          { title: "GymMate AI API", slug: "gymate-ai-api", url: "/swagger.json" },
+          { title: "Auth API", slug: "auth-api", url: "/api/auth/open-api/generate-schema" },
+        ],
+      });
+    </script>
+  </body>
+</html>`;
 
 // Builds and fully registers the Fastify app WITHOUT starting the HTTP
 // listener — this is what index.ts calls before app.listen(), and what
@@ -69,21 +89,15 @@ export const configureApp = async (app: FastifyInstance) => {
     credentials: true,
   });
 
-  await app.register(fastifyApiReference, {
-    routePrefix: "/docs",
-    configuration: {
-      sources: [
-        {
-          title: "GymMate AI API",
-          slug: "gymate-ai-api",
-          url: "/swagger.json",
-        },
-        {
-          title: "Auth API",
-          slug: "auth-api",
-          url: "/api/auth/open-api/generate-schema",
-        },
-      ],
+  // API reference UI. Served as a small HTML page that loads Scalar from
+  // its CDN, because the Fastify plugin reads a bundled JS file from disk
+  // that Vercel's function bundle does not include.
+  app.route({
+    method: "GET",
+    url: "/docs",
+    schema: { hide: true },
+    handler: (_request, reply) => {
+      reply.type("text/html").send(docsHtml);
     },
   });
 
