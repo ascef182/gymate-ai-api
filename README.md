@@ -9,7 +9,7 @@
 ![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?logo=prisma&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 
-Live demo: **<!-- add the web app URL after deploy -->** · API docs: **<!-- API URL -->/docs** · Web client: [gymate-ai-web](https://github.com/ascef182/gymate-ai-web)
+Live demo: **[gymate-ai-web.vercel.app](https://gymate-ai-web.vercel.app)** · API docs: **[gymate-ai-api.vercel.app/docs](https://gymate-ai-api.vercel.app/docs)** · Web client: [gymate-ai-web](https://github.com/ascef182/gymate-ai-web)
 
 > Built during the Full Stack Club bootcamp and extended on my own with environment validation, a smoke-test suite, CI and a production Docker image.
 
