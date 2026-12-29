@@ -1,7 +1,7 @@
 import fastifyCors from "@fastify/cors";
 import fastifySwagger from "@fastify/swagger";
 import fastifyApiReference from "@scalar/fastify-api-reference";
-import Fastify from "fastify";
+import Fastify, { FastifyInstance } from "fastify";
 import {
   jsonSchemaTransform,
   serializerCompiler,
@@ -35,10 +35,14 @@ const envToLogger = {
 // Builds and fully registers the Fastify app WITHOUT starting the HTTP
 // listener — this is what index.ts calls before app.listen(), and what
 // tests call to exercise routes in-memory via app.inject().
-export const buildApp = async () => {
-  const app = Fastify({
-    logger: envToLogger[env.NODE_ENV],
-  });
+export const fastifyOptions = {
+  logger: envToLogger[env.NODE_ENV],
+};
+
+// Registers plugins and routes on an existing Fastify instance.
+// index.ts creates the instance itself so Vercel detects it as the
+// Fastify entrypoint.
+export const configureApp = async (app: FastifyInstance) => {
 
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
@@ -161,3 +165,5 @@ export const buildApp = async () => {
 
   return app;
 };
+
+export const buildApp = async () => configureApp(Fastify(fastifyOptions));
