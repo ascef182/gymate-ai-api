@@ -1,7 +1,7 @@
 {
-  "name": "bootcamp-treinos-api",
+  "name": "gymate-ai-api",
   "version": "1.0.0",
-  "description": "",
+  "description": "Workout API with an AI personal trainer",
   "type": "module",
   "scripts": {
     "dev": "tsx --watch src/index.ts",
